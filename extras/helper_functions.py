@@ -323,3 +323,24 @@ def compare_history(original_history, new_history, initial_epochs=5):
   plt.plot([initial_epochs-1, initial_epochs-1], plt.ylim(), label="Start Fine Tuning")
   plt.legend(loc="lower right")
   plt.title("Training and validation Loss")
+
+# A function to compare training results
+from sklearn.metrics import accuracy_score, precision_recall_fscore_support
+def calculate_results(y_true, y_pred):
+  """
+  Calcualte model accuracy, Precision, Recall, and F1-score of a binary classification model
+  """
+  # Calculate model accuracy
+  model_accuracy = accuracy_score(y_true, y_pred)
+
+  # Calculate model precision, Recall, F1-score
+  model_precision, model_recall, model_f1,_ = precision_recall_fscore_support(y_true, y_pred, average="weighted")
+
+  model_results = {
+      "accuracy": model_accuracy,
+      "precision": model_precision,
+      "recall": model_recall,
+      "f1": model_f1
+  }
+
+  return model_results
