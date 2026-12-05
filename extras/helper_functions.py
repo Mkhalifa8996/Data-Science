@@ -324,7 +324,7 @@ def compare_history(original_history, new_history, initial_epochs=5):
   plt.legend(loc="lower right")
   plt.title("Training and validation Loss")
 
-# A function to compare training results
+# A function to compute metrics
 from sklearn.metrics import accuracy_score, precision_recall_fscore_support
 def calculate_results(y_true, y_pred):
   """
